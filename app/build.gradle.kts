@@ -6,14 +6,14 @@ plugins {
 
 android {
     namespace = "app.swingframe"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "app.swingframe"
         minSdk = 33
         targetSdk = 34
         versionCode = 1
-        versionName = "1.0-MVP"
+        versionName = "2.0-KMP"
     }
 
     buildTypes {
@@ -38,23 +38,17 @@ android {
 }
 
 dependencies {
+    implementation(project(":shared"))
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
-    
-    // Compose
+
+    // Compose (aligned with the CMP 1.7.x line used by :shared)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     debugImplementation(libs.androidx.compose.ui.tooling)
-
-    // Media3 (The Video Engine)
-    implementation(libs.androidx.media3.exoplayer)
-    implementation(libs.androidx.media3.ui)
-
-    // On-Device ML
-    implementation(libs.mlkit.pose.detection.accurate)
 }

@@ -17,8 +17,9 @@ An on-device, completely free Android application for advanced golf swing analys
 7. **Auto-Capture:** Set the phone on a tripod, AI detects the swing and auto-clips the video *(roadmap)*.
 
 ## Tech Stack
-- Android Native (Kotlin)
-- UI: Jetpack Compose
-- Video: Media3 (ExoPlayer) with custom frame extraction
-- AI: Google ML Kit Pose Detection (Running 100% offline) / TFLite
-- Database: Room (Local SQLite)
+- **Kotlin Multiplatform** — all product code lives in the `:shared` module (`commonMain`), structured so iOS/Desktop targets can be added later; `:app` is a thin Android shell. See [docs/architecture/MULTIPLATFORM.md](docs/architecture/MULTIPLATFORM.md).
+- UI: **Compose Multiplatform** (CMP 1.7.x, Material 3)
+- Navigation: **Navigation 3** (back-stack tabs)
+- Video: Media3 (ExoPlayer) behind a platform seam, with custom frame extraction
+- AI: Google ML Kit Pose Detection (Running 100% offline) behind an analyzer seam
+- Database: **SQLDelight** (SQLite) + **kotlinx.serialization** for the Progress log
