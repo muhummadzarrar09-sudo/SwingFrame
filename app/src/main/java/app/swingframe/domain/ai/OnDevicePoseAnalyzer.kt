@@ -52,6 +52,7 @@ class OnDevicePoseAnalyzer {
         }
 
         return SwingSkeleton(
+            nose = getJoint(PoseLandmark.NOSE),
             leftShoulder = getJoint(PoseLandmark.LEFT_SHOULDER),
             rightShoulder = getJoint(PoseLandmark.RIGHT_SHOULDER),
             leftElbow = getJoint(PoseLandmark.LEFT_ELBOW),
