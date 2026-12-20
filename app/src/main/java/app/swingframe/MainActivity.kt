@@ -29,9 +29,11 @@ class MainActivity : ComponentActivity() {
                 // System bar tinting lives here (per-platform concern).
                 val view = LocalView.current
                 if (!view.isInEditMode) {
+                    // Read the color here: @Composable access is illegal inside SideEffect.
+                    val statusBarColor = MaterialTheme.colorScheme.background.toArgb()
                     SideEffect {
                         val window = (view.context as Activity).window
-                        window.statusBarColor = MaterialTheme.colorScheme.background.toArgb()
+                        window.statusBarColor = statusBarColor
                         WindowCompat.getInsetsController(window, view)
                             .isAppearanceLightStatusBars = false
                     }
