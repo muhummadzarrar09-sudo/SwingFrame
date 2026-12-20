@@ -1,3 +1,5 @@
+@file:OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -20,7 +22,8 @@ kotlin {
         commonMain.dependencies {
             implementation(compose.foundation)
             implementation(compose.material3)
-            implementation(compose.materialIconsCore)
+            // CMP 1.7.3 has no `compose.materialIconsCore` accessor — explicit coordinates.
+            implementation(libs.compose.material.icons.core)
             implementation(compose.runtime)
             implementation(compose.ui)
 
