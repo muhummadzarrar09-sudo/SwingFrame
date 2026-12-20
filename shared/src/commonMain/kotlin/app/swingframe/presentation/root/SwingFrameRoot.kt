@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation3.runtime.NavDisplay
+import androidx.navigation3.ui.NavDisplay
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -64,7 +64,7 @@ fun SwingFrameRoot() {
         return
     }
 
-    val backStack = rememberNavBackStack<RootTab>(RootTab.Analyze)
+    val backStack = rememberNavBackStack(RootTab.Analyze)
     val currentTab = backStack.lastOrNull()
 
     // Pause playback whenever the user leaves the Analyze tab.

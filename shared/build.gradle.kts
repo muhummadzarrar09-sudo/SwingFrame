@@ -42,6 +42,8 @@ kotlin {
             implementation(libs.androidx.media3.ui)
             implementation(libs.mlkit.pose.detection.accurate)
             implementation(libs.sqldelight.android.driver)
+            // kotlinx.coroutines.tasks.await (ML Kit Task<> bridging)
+            implementation(libs.kotlinx.coroutines.play.services)
         }
     }
 }

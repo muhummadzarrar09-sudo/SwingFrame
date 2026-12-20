@@ -5,7 +5,10 @@ import kotlin.math.acos
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
-import kotlin.math.toDegrees
+import kotlin.math.PI
+
+/** Degrees conversion — kotlin.math has no toDegrees() in common code. */
+private fun Double.toDegrees(): Double = this * 180.0 / PI
 
 /**
  * Biomechanical analysis engine.

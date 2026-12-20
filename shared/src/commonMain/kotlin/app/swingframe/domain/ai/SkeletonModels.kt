@@ -5,8 +5,11 @@ import kotlinx.serialization.Serializable
 import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.atan2
-import kotlin.math.toDegrees
+import kotlin.math.PI
 import kotlin.math.hypot
+
+/** Degrees conversion — kotlin.math has no toDegrees() in common code. */
+private fun Double.toDegrees(): Double = this * 180.0 / PI
 
 @Serializable
 data class PoseJoint(
